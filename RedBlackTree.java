@@ -68,7 +68,25 @@ public class RedBlackTree {
         }
 
 
+	private Node search(Node root, Integer y) {
+		// entire tree parsed, nothing found. return empty node
+		if (root == NIL) {
+			return root;
+		}
 
+		// right, left recursion. otherwise, x has been found
+		if (y > root.data)
+			return search(root.right, y);
+		else if (y < root.data) 
+			return search(root.left, y);
+		else
+			return root;
+	}
+
+
+	private void delete(Integer x) {
+		
+	}
 
 
 
