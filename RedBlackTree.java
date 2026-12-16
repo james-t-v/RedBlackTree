@@ -1,8 +1,14 @@
 public class RedBlackTree {
 	/*** Tree Constructor ***/
 	private Node root;
+	private final Node NIL;
 	public RedBlackTree() {
-		root = null;
+		NIL = new Node();
+		NIL.isRed = false;
+		NIL.parent = NIL;
+		NIL.right = NIL;
+		NIL.left = NIL;
+		root = NIL;
 	}
 
 	/*** Root getter & setter ***/
@@ -11,68 +17,55 @@ public class RedBlackTree {
 	}
 	private void setRoot(Node root) {
 		this.root = root;
+		this.root.isRed = false;
 	}
-
-
-
-
-	
-
-
 
 	/*** Main implementation ***/
 	private void rotateLeft(Node x) {
-		Node y = x.getRightChild();
-		x.setRightChild(y.getLeftChild());
+		Node y = x.right;
+		x.right = y.left;
 		
-		if (y.getLeftChild() == null) {
-			y.getLeftChild().setParent(x);
+		if (y.left != NIL) {
+			y.left.parent = x;
 		}
-		y.setParent(x.getParent());
+		y.parent = x.parent;
 		
 		// check if x is the root or a left/right subtree respectively
-		if (x.getParent() == null) {
+		if (x.parent == NIL) {
 			setRoot(y);		
 		}
-		else if (x.getParent().getLeftChild() == x) {
-			x.getParent().setLeftChild(y);
+		else if (x.parent.left == x) {
+			x.parent.left = y;
 		}
 		else {
-			x.getParent().setRightChild(y);
+			x.parent.right = y;
 		}
-		y.setLeftChild(x);
-		x.setParent(y);
+		y.left = x;
+		x.parent = y;
 	}	
 
 	private void rotateRight(Node x) {
-                Node y = x.getLeftChild();
-                x.setLeftChild(y.getRightChild());
+                Node y = x.left;
+                x.left = y.right;
 
-                if (y.getRightChild() != null) {
-			y.getRightChild().setParent(x);
-		}
-                y.setParent(x.getParent());
+                if (y.right != NIL) {
+                        y.right.parent = x;
+                }
+                y.parent = x.parent;
 
                 // check if x is the root or a left/right subtree respectively
-                if (x.getParent() == null) {
+                if (x.parent == NIL) {
                         setRoot(y);
                 }
-                else if (x.getParent().getLeftChild() == x) {
-                        x.getParent().setLeftChild(y);
+                else if (x.parent.left == x) {
+                        x.parent.left = y;
                 }
                 else {
-                        x.getParent().setRightChild(y);
+                        x.parent.right = y;
                 }
-                y.setRightChild(x);
-                x.setParent(y);
+                y.right = x;
+                x.parent = y;
         }
-
-
-
-
-
-
-
 
 
 
@@ -83,19 +76,21 @@ public class RedBlackTree {
 
 	private class Node {
 		Integer data;
+		boolean isRed = true;
 		Node parent;
 		Node right;
 		Node left;
+		
 
 		/*** Node constructor ***/
 		public Node() { 
-			this(null, null, null, null); 
+			this(null, NIL, NIL, NIL); 
 		}
 		public Node(Integer data) { 
-			this(data, null, null, null); 
+			this(data, NIL, NIL, NIL); 
 		}
 		public Node(Integer data, Node parent) { 
-			this(data, parent, null, null); 
+			this(data, parent, NIL, NIL); 
 		}
 		public Node(Integer data, Node parent, Node right, Node left) {
 			this.data = data;
