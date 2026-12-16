@@ -25,11 +25,11 @@ public class RedBlackTree {
 		Node y = x.getRightChild();
 		x.setRightChild(y.getLeftChild());
 		
-		y.getLeftChild().setParent(x);
+		if (y.getLeftChild() == null) {
+			y.getLeftChild().setParent(x);
+		}
 		y.setParent(x.getParent());
 		
-
-
 		// check if x is the root or a left/right subtree respectively
 		if (x.getParent() == null) {
 			setRoot(y);		
@@ -44,6 +44,28 @@ public class RedBlackTree {
 		x.setParent(y);
 	}	
 
+	private void rotateRight(Node x) {
+                Node y = x.getLeftChild();
+                x.setLeftChild(y.getRightChild());
+
+                if (y.getRightChild() != null) {
+			y.getRightChild().setParent(x);
+		}
+                y.setParent(x.getParent());
+
+                // check if x is the root or a left/right subtree respectively
+                if (x.getParent() == null) {
+                        setRoot(y);
+                }
+                else if (x.getParent().getLeftChild() == x) {
+                        x.getParent().setLeftChild(y);
+                }
+                else {
+                        x.getParent().setRightChild(y);
+                }
+                y.setRightChild(x);
+                x.setParent(y);
+        }
 
 
 
