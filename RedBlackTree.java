@@ -127,15 +127,37 @@ public class RedBlackTree {
                                 foundNode.parent.right = NIL;
                         }
                 }
-		// rebalance function starting on foundNode
+		// rebalanceTree(foundNode)
 	} // end delete()
-
-
-
-
 	
 	private void insert(Integer x) {
-		int y = 0;
+		// short-circuit if invalid parameter OR it already exists in the tree (no duplicates allowed)
+		if (x == null || search(x) != NIL) {
+			return;
+		}
+
+		Node currNode = this.root;
+
+		while (true) {
+			if (x > currNode.data) {
+				if (!currNode.hasRightChild()) {
+					Node newNode = new Node(x, currNode);
+					currNode.right = newNode;
+					// rebalanceTree(currNode);
+					break;
+				}
+				currNode = currNode.right;
+			}
+			else {
+				if (!currNode.hasLeftChild()) {
+					Node newNode = new Node(x, currNode);
+					currNode.left = newNode;
+					// rebalanceTree(currNode);
+					break;
+				}
+				currNode = currNode.left;
+			}
+		}
 	}
 
 
@@ -276,15 +298,18 @@ public class RedBlackTree {
 			this.left = left;
 		}
 
-		/*** Checks ***/
+		/*** Quick checks for readability ***/
+		public boolean isRed() {
+			return isRed == true;
+		}
+                public boolean hasParent () {
+                        return parent != null;
+                }
 		public boolean hasRightChild () {
 			return right != null; 
 		}
 		public boolean hasLeftChild () { 
 			return left != null; 
-		}
-		public boolean hasParent () { 
-			return parent != null; 
-		}
+		}	
 	}
 }
