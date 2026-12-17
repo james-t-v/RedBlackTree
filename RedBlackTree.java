@@ -85,10 +85,101 @@ public class RedBlackTree {
 
 
 	private void delete(Integer x) {
+		// short circuit if integer does not exist in tree
+		Node foundNode = search(root, x);
+		if (foundNode == NIL) {
+			return;
+		}	
+
+		// case1: has a right child
+		if (foundNode.hasRightChild()) {
+			// replace foundNode with its successor (found from leftmost node in the right subtree)
+			Node successor = findMin(foundNode.right);
+			foundNode.data = successor.data;
+
+			// case 1: there was no left subtree
+			if (successor == foundNode.right) {
+				if (successor.hasRightChild()) {
+					successor.right.parent = successor.parent;
+				}
+			}
+			// case 2: there was a left subtree
+			else {
+				// case 1: successor has a right child
+				if (successor.hasRightChild()) {
+					successor.right.parent = successor.parent;
+					successor.parent.left = successor.right;
+				}
+				// case 2: successor has no children
+				else {
+					successor.parent.left = NIL;
+				}
+			}	
+		}
 		
+		// case2: has a left child
+		else if (foundNode.hasLeftChild()) {
+                        // replace foundNode with its predecessor (found from rightmost node in the left subtree)
+                        Node predecessor = findMax(foundNode.left);
+                        foundNode.data = predecessor.data;
+
+                        // case 1: there was no right subtree
+                        if (predecessor == foundNode.left) {
+                        	if (predecessor.hasLeftChild()) {
+                                        predecessor.left.parent = predecessor.parent;
+                                }
+                        }
+
+                        // case 2: there was a right subtree
+                        else {
+                                // case 1: predecessor has a left child
+                                if (predecessor.hasLeftChild()) {
+                                        predecessor.left.parent = predecessor.parent;
+                                        predecessor.parent.right = predecessor.left;
+                                }
+                                // case 2: successor has no children
+                                else {
+                                        predecessor.parent.right = NIL;
+                		}
+			}
+                }
+
+
+		// default case: foundNode has no children
+		else {
+                        if (foundNode == root) {
+                                root = NIL;
+                        }
+                        else if (foundNode == foundNode.parent.left) {
+                                foundNode.parent.left = NIL;
+                        }
+                        else {
+                                foundNode.parent.right = NIL;
+                        }
+                }
+	} // end delete()
+
+
+	private Node findMin(Node currNode) {
+		if (currNode == null) {
+			return null;
+		}
+
+		while (currNode.hasLeftChild()) {
+				currNode = currNode.left;
+		}
+		return currNode;
 	}
+	private Node findMax(Node currNode) {
+                if (currNode == null) {
+			return null;
+		}
 
-
+		while (currNode.hasRightChild()) {
+                        currNode = currNode.right;
+                }
+                return currNode;
+        }
 
 
 
