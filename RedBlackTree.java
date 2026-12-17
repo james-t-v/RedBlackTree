@@ -1,92 +1,62 @@
 public class RedBlackTree {
-	/*** Tree Constructor ***/
+	/*** Construct tree with empty NIL node ***/
 	private Node root;
 	private final Node NIL;
 	public RedBlackTree() {
 		NIL = new Node();
+
+		// Node instantiation does not assign NIL values, must re-assign
+		NIL.data = null;
 		NIL.isRed = false;
 		NIL.parent = NIL;
 		NIL.right = NIL;
 		NIL.left = NIL;
+		
+		// set the root as the empty NIL node
 		root = NIL;
 	}
 
-	/*** Root getter & setter ***/
-	private Node getRoot() {
-		return root;
-	}
-	private void setRoot(Node root) {
-		this.root = root;
-		this.root.isRed = false;
-	}
-
-	/*** Main implementation ***/
-	private void rotateLeft(Node x) {
-		Node y = x.right;
-		x.right = y.left;
-		
-		if (y.left != NIL) {
-			y.left.parent = x;
-		}
-		y.parent = x.parent;
-		
-		// check if x is the root or a left/right subtree respectively
-		if (x.parent == NIL) {
-			setRoot(y);		
-		}
-		else if (x.parent.left == x) {
-			x.parent.left = y;
-		}
-		else {
-			x.parent.right = y;
-		}
-		y.left = x;
-		x.parent = y;
-	}	
-
-	private void rotateRight(Node x) {
-                Node y = x.left;
-                x.left = y.right;
-
-                if (y.right != NIL) {
-                        y.right.parent = x;
-                }
-                y.parent = x.parent;
-
-                // check if x is the root or a left/right subtree respectively
-                if (x.parent == NIL) {
-                        setRoot(y);
-                }
-                else if (x.parent.left == x) {
-                        x.parent.left = y;
-                }
-                else {
-                        x.parent.right = y;
-                }
-                y.right = x;
-                x.parent = y;
+	/* Public methods for main (will be added to interface) */
+	// search() returns a Node object to allow reuse across functions
+	public boolean contains(Integer y) {
+                return search(y) != NIL;
         }
-
-
-	private Node search(Node root, Integer y) {
-		// entire tree parsed, nothing found. return empty node
-		if (root == NIL) {
-			return root;
-		}
-
-		// right, left recursion. otherwise, x has been found
-		if (y > root.data)
-			return search(root.right, y);
-		else if (y < root.data) 
-			return search(root.left, y);
-		else
-			return root;
+	
+	public void remove(Integer x) {
+		delete(x);
+	}
+	
+	public void add(Integer x) {
+		insert(x);
 	}
 
+
+
+
+
+
+	private Node search(Integer y) {
+		// short-circuit if invalid parameter
+		if (y == null) {
+			return NIL;
+		}
+	
+		Node currNode = this.root;
+
+		while (currNode != NIL) {
+			if (currNode.data < y) 
+				currNode = currNode.right;
+			else if (currNode.data > y) 
+				currNode = currNode.left;
+			else
+				return currNode;				
+		}
+		return NIL;
+	}
 
 	private void delete(Integer x) {
 		// short circuit if integer does not exist in tree
-		Node foundNode = search(root, x);
+		Node foundNode = search(x);
 		if (foundNode == NIL) {
 			return;
 		}	
@@ -99,6 +69,7 @@ public class RedBlackTree {
 
 			// case 1: there was no left subtree
 			if (successor == foundNode.right) {
+				foundNode.right = successor.right;
 				if (successor.hasRightChild()) {
 					successor.right.parent = successor.parent;
 				}
@@ -162,6 +133,99 @@ public class RedBlackTree {
 
 
 
+	
+	private void insert(Integer x) {
+		int y = 0;
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	/*** Main implementation ***/
+	private void rotateLeft(Node x) {
+		Node y = x.right;
+		x.right = y.left;
+		
+		if (y.left != NIL) {
+			y.left.parent = x;
+		}
+		y.parent = x.parent;
+		
+		// check if x is the root or a left/right subtree respectively
+		if (x.parent == NIL) {
+			this.root = y;	
+		}
+		else if (x.parent.left == x) {
+			x.parent.left = y;
+		}
+		else {
+			x.parent.right = y;
+		}
+		y.left = x;
+		x.parent = y;
+	}	
+
+	private void rotateRight(Node x) {
+                Node y = x.left;
+                x.left = y.right;
+
+                if (y.right != NIL) {
+                        y.right.parent = x;
+                }
+                y.parent = x.parent;
+
+                // check if x is the root or a left/right subtree respectively
+                if (x.parent == NIL) {
+                        this.root = y;
+                }
+                else if (x.parent.left == x) {
+                        x.parent.left = y;
+                }
+                else {
+                        x.parent.right = y;
+                }
+                y.right = x;
+                x.parent = y;
+        }
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -195,7 +259,6 @@ public class RedBlackTree {
 		Node right;
 		Node left;
 		
-
 		/*** Node constructor ***/
 		public Node() { 
 			this(null, NIL, NIL, NIL); 
@@ -213,34 +276,6 @@ public class RedBlackTree {
 			this.left = left;
 		}
 
-		/*** Getters ***/
-		public Integer getData() { 
-			return data; 
-		}
-		public Node getParent() { 
-			return parent; 
-		}
-		public Node getRight() { 
-			return right; 
-		}
-		public Node getLeft() { 
-			return left; 
-		}
-
-		/*** Setters ***/
-		public void setData (int data) { 
-			this.data = data; 
-		}
-		public void setParent (Node parent) { 
-			this.parent = parent; 
-		}
-		public void setRight (Node right) { 
-			this.right = right; 
-		}
-		public void setLeft (Node left) { 
-			this.left = left; 
-		}
-
 		/*** Checks ***/
 		public boolean hasRightChild () {
 			return right != null; 
@@ -252,5 +287,4 @@ public class RedBlackTree {
 			return parent != null; 
 		}
 	}
-
 }
