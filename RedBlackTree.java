@@ -144,7 +144,6 @@ public class RedBlackTree {
 			}
                 }
 
-
 		// default case: foundNode has no children
 		else {
                         if (foundNode == root) {
@@ -157,7 +156,13 @@ public class RedBlackTree {
                                 foundNode.parent.right = NIL;
                         }
                 }
+		// rebalance function starting on foundNode
 	} // end delete()
+
+
+
+
+
 
 
 	private Node findMin(Node currNode) {
