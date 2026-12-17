@@ -136,6 +136,15 @@ public class RedBlackTree {
 			return;
 		}
 
+		// empty tree
+		if (this.root == NIL) {
+			Node newNode = new Node(x);
+			newNode.isRed = false;
+			this.root = newNode;
+			return;
+		}
+
+
 		Node currNode = this.root;
 
 		while (true) {
