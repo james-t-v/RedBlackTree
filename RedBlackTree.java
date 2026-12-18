@@ -150,7 +150,7 @@ public class RedBlackTree {
 				if (!currNode.hasRightChild()) {
 					Node newNode = new Node(x, currNode);
 					currNode.right = newNode;
-					// rebalanceTree(currNode);
+					insertBalance(currNode);
 					break;
 				}
 				currNode = currNode.right;
@@ -159,7 +159,7 @@ public class RedBlackTree {
 				if (!currNode.hasLeftChild()) {
 					Node newNode = new Node(x, currNode);
 					currNode.left = newNode;
-					// rebalanceTree(currNode);
+					insertBalance(currNode);
 					break;
 				}
 				currNode = currNode.left;
@@ -218,8 +218,21 @@ public class RedBlackTree {
 				uncle.isRed = false;
 				insertBalance(grandparent);
 			}
+			
+			// case 2: uncle is black
+			else { 
+				// ???
+				if(insertedNode == parent.left) {
+					rotateRight(parent);
+					parent = insertedNode;
+				}
+				
+				parent.isRed = false;
+				grandparent.isRed = true;
+				rotateLeft(grandparent);
+			}
 
-			// case 2: uncle is black...
+			root.isRed = false;
 		}
 
 
