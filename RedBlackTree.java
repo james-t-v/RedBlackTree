@@ -138,12 +138,10 @@ public class RedBlackTree {
 
 		// empty tree
 		if (this.root == NIL) {
-			Node newNode = new Node(x);
-			newNode.isRed = false;
-			this.root = newNode;
+			this.root = new Node(x);
+			this.root.isRed = false;
 			return;
 		}
-
 
 		Node currNode = this.root;
 
@@ -172,12 +170,81 @@ public class RedBlackTree {
 
 
 
+	private void insertBalance(Node insertedNode) {
+		// short-circuit if no red-red property is violated
+		if (!insertedNode.parent.isRed) {
+			return;
+		}
+
+		Node parent = insertedNode.parent;
+		Node grandparent = insertedNode.parent.parent;
+
+		// case 1: parent is a left child
+		if (parent == grandparent.left) {
+			Node uncle = grandparent.right;
+
+			// case 1: uncle is red
+			if (uncle.isRed) {
+				grandparent.isRed = true;
+				parent.isRed = false;
+				uncle.isRed = false;
+				insertBalance(grandparent);
+			}
+			
+			// case 2: uncle is black
+		}
 
 
+		// case 2: parent is a right child
+		else {
+			Node uncle = grandparent.left;
+			
+			// case 1: uncle is red... recolor siblings & grandparent
+			if (uncle.isRed) {
+				grandparent.isRed = true;
+				parent.isRed = false;
+				uncle.isRed = false;
+				insertBalance(grandparent);
 
+			}
 
+			// case 2: uncle is black...
+		}
 
-
+		/*
+		 * case 1: insertedNode's parent is red (adjacent red violated)
+		 * 	case 1: parent is a left child
+		 * 		case 1: uncle is red
+		 * 			grandparent = red
+		 * 			parent & uncle = black
+		 * 			re-balance on grandparent
+		 * 		case 2: uncle is black
+		 * 			case 1: insertedNode is a right child
+		 * 				rotate left
+		 * 				parent = black
+		 * 				grandparent = red
+		 * 				right rotate grandparent
+		 * 	case 2: parent is a right child
+		 * 		case 1: uncle is red
+		 * 			grandparent = red
+		 * 			parent & uncle = black
+		 * 			re-balance on grandparent in case
+		 * 		case 2: uncle is black
+		 * 			case 1: insertedNode is a left child
+		 * 				rotate right
+		 * 				parent = black
+		 * 				grandparent = red
+		 * 				rotate left grandparent
+		 * 	root = black
+		 * case 2: insertedNode's parent is black (height violated)
+		 *
+		 *
+		 *
+		 *
+		 *
+		 *
+		 *
+		 * /
 
 
 
