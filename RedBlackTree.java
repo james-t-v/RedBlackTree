@@ -171,45 +171,62 @@ public class RedBlackTree {
 
 
 	private void insertBalance(Node insertedNode) {
+		Node parent = insertedNode.parent;
+
 		// short-circuit if no red-red property is violated
-		if (!insertedNode.parent.isRed) {
+		if (!parent.isRed) {
 			return;
 		}
 
-		Node parent = insertedNode.parent;
-		Node grandparent = insertedNode.parent.parent;
+		Node grandparent = parent.parent;
 
-		// case 1: parent is a left child
+		// case 1: parent is a left child (the uncle is a right child)
 		if (parent == grandparent.left) {
 			Node uncle = grandparent.right;
 
-			// case 1: uncle is red
+			// case 1: uncle is red... simply recolor siblings & grandparent
 			if (uncle.isRed) {
 				grandparent.isRed = true;
 				parent.isRed = false;
 				uncle.isRed = false;
 				insertBalance(grandparent);
 			}
-			
+
 			// case 2: uncle is black
+			else {
+				// ???
+				if (insertedNode == parent.right) {
+					rotateLeft(parent);
+					parent = insertedNode;
+				}
+
+				parent.isRed = false;
+				grandparent.isRed = true;
+				rotateRight(grandparent);
+				
+			}
 		}
 
-
-		// case 2: parent is a right child
+		// case 2: parent is a right child (the uncle is a left child)
 		else {
 			Node uncle = grandparent.left;
 			
-			// case 1: uncle is red... recolor siblings & grandparent
+			// case 1: uncle is red... simply recolor siblings & grandparent
 			if (uncle.isRed) {
 				grandparent.isRed = true;
 				parent.isRed = false;
 				uncle.isRed = false;
 				insertBalance(grandparent);
-
 			}
 
 			// case 2: uncle is black...
 		}
+
+
+
+
+
+
 
 		/*
 		 * case 1: insertedNode's parent is red (adjacent red violated)
